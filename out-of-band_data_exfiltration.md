@@ -43,3 +43,17 @@
   + giảm số lượng truy vấn DNS trên internet
   + tăng tốc độ phân giải tên miền
   + Hạn chế: nếu IP của domain đó thay đổi nhưng DNS server vẫn giữ kết quả đó trong cache. Khi đó, nó có thể trả về địa chỉ IP không còn chính xác
+### Lab: Blind SQL injection with out-of-band data exfiltration
+- Khi truy cập vào lab ta thấy giao diện sau:
+ <img width="2194" height="1278" alt="image" src="https://github.com/user-attachments/assets/5cfbd886-6b53-41ee-ac5e-ecb9bbfdb06d" />
+- Khi truy cập vào đường dẫn `/` (tức là ở thư mục root, thường là trang chủ), website thiết lập một cookie có tên là `TrackingId`:
+  <img width="2154" height="1334" alt="image" src="https://github.com/user-attachments/assets/ab265aff-0fb3-4698-8747-6019eb46aaef" />
+  + `Set-Cookie` là header mà server sử dụng để yêu cầu trình duyệt lưu một cookie => sau khi nhận response, trình duyệt sẽ lưu cookie này
+  + Cookie này có thể được sử dụng để theo dõi người dùng để phân tích dữ liệu
+  + `secure` tức là chỉ gửi cookie qua HTTPS (nếu kết nối bằng HTTP thì trình duyệt sẽ không gửi cookie của mình)
+
+- Trong trường hợp này, có thể server sẽ lấy TrackingID để thực hiện câu truy vấn, mà điểm đặc biệt là ta có thể chỉnh sửa cookie và gửi lại server
+- Ta thử chèn lỗi vào TrackingID:
+  <img width="2197" height="1286" alt="image" src="https://github.com/user-attachments/assets/d54bd7c6-5860-4df6-80de-1f9de168f29f" />
+  => Không ảnh hưởng gì tới kết quả trả về. Ở đây có 2 trường hợp có thể xảy ra: server xử lý bất đồng bộ hoặc có cơ chế xử lý lỗi
+- Ta sẽ chèn câu lệnh 
